@@ -1,0 +1,50 @@
+.cashcards,.cashstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cashstrip{grid-template-columns:repeat(5,minmax(0,1fr));border:0;background:var(--card)}
+.cashcards>div,.cashstrip>div{padding:16px;background:var(--card);font-variant-numeric:tabular-nums}
+.cashcards>div:nth-child(3){background:var(--soft);color:var(--accent)}
+.cashrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cashrow:last-child{border:0}.cashrow b{font-weight:600}
+.cashicon{display:inline-grid;place-items:center;min-width:29px;height:29px;border-radius:9px}
+.cash .positive{color:#15987e}.cash section+section,.moneyhome,.billday{margin-top:16px}
+.cash .grid section{margin:0}.cash h3{flex-wrap:wrap}.cash label input{max-width:165px}
+.cash progress{width:72%}.cash .tools{align-items:center}
+.ring{margin:0 auto 12px;width:154px;height:154px;border-radius:50%;display:grid;place-items:center}
+.ring b{background:var(--card);border-radius:50%;width:116px;height:116px;display:grid;place-items:center}
+svg.moneyline{display:block;width:100%;height:auto}
+.cashbars{display:flex;gap:8px;overflow:auto;text-align:center}
+.cashbars>div{flex:1;min-width:24px;font-size:12px}
+.cashbars>div>div{display:flex;align-items:end;justify-content:center;gap:3px;height:135px;border-bottom:1px solid var(--line)}
+.cashbars i{background:#15987e;width:10px;border-radius:4px 4px 0 0}
+.cashbars i+i{background:#5368dc}
+.proof{max-height:200px;max-width:100%}
+.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.previewRows{max-height:290px;overflow:auto}.previewRows table{white-space:nowrap;font-size:12px}.previewRows td{max-width:230px;overflow:auto}
+@media(max-width:1050px){.cashcards,.cashstrip{grid-template-columns:1fr 1fr}.cashrow .grow{min-width:130px}.cashcards>div,.cashstrip>div{padding:12px}}
+@media(max-width:500px){.cash .tools label{width:46%}.cash label input{width:100%}.cashrow button{padding:4px}.cashcards strong{font-size:17px}}
+/* Finance workspace */
+.cashhero{display:grid;grid-template-columns:1.17fr 1fr;gap:18px}
+.cashhero>*{min-width:0;border-radius:22px;overflow:hidden}
+.holdings,.yearstrip{display:flex;gap:10px}
+.holdings>div,.yearstrip>div{flex:1;min-width:0}
+.holdings strong,.yearstrip strong{font-size:18px;margin-top:2px}
+.monthpanel{padding:18px 24px}
+.monthpanel .cashrow{padding:6px 0;font-size:13px}
+.monthpanel .holdings{margin-bottom:9px}
+.movement{display:flex;gap:10px;align-items:center}
+.movement svg,.firstwallet>svg{padding:8px;width:34px;height:34px;border-radius:50%;background:#def4e9;color:#14735b}
+.movement+.movement svg{color:#bd6038;background:#ffebdb}
+.firstwallet{display:flex;align-items:center;gap:14px;background:var(--soft);padding:15px 22px;border-radius:16px;margin-top:16px}
+.firstwallet button{color:var(--accent);font-weight:600}
+.trendhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:22px 0 14px}
+.trendhead h2{font-size:19px;margin:0}
+.trendhead .tools{margin:0;gap:5px}
+.trendhead button,.trendhead input{padding:5px 10px}
+.cash section{border-radius:18px}
+.blankchart{display:grid;justify-items:center;align-content:center;gap:8px;min-height:175px;color:var(--muted)}
+.blankchart svg{width:38px;height:38px;color:var(--accent)}
+.emptycircle{width:105px;height:105px;border:14px solid var(--soft);border-radius:50%}
+.yearstrip{margin:18px 0;padding:20px;background:var(--soft);border-radius:16px}
+.cashbars i+i{background:#dd895d}
+.cash progress{accent-color:var(--accent)}
+@media(max-width:990px){.cashhero{grid-template-columns:1fr}.landscape{min-height:210px}.yearstrip{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.landscape{padding:21px}.firstwallet{padding:12px;gap:8px}.firstwallet>svg,.movement svg{display:none}.cash>.tools:first-child button{padding:6px 8px}.trendhead .tools{margin-top:8px}.cash .trendhead label{width:138px}.monthpanel{padding:16px}.holdings strong{font-size:16px}}
