@@ -77,7 +77,7 @@ document.onclick=async e=>{
 async function boot(){
  let ready=await api('/ready')
  if(ready==="active"){try{await sync();return}catch(e){if(e.message!=='请登录')throw e}}
- root.innerHTML='<div class="auth"><section>'+brand+'<h1>'+(ready?'欢迎回来':'创建个人账户')+'</h1><p>'+(ready?'登录你的本地工作台':'仅首次设置 · 数据保存在本机')+'</p><form id="login" data-mode="'+(ready?'login':'setup')+'">'+(ready?'':field('昵称','name','','text','required maxlength="50"'))+field(ready?'密码':'设置密码（至少 10 位）','password','','password','required minlength="10" maxlength="256"')+'<button class="primary">'+(ready?'登录':'创建并进入')+'</button></form></section></div>'
+ root.innerHTML='<div class="auth"><section>'+brand+'<h1>'+(ready?'欢迎回来':'创建个人账户')+'</h1><p>'+(ready?'登录后将在此设备保持登录':'仅首次设置 · 数据保存在本机')+'</p><form id="login" data-mode="'+(ready?'login':'setup')+'">'+(ready?'':field('昵称','name','','text','required maxlength="50"'))+field(ready?'密码':'设置密码（至少 10 位）','password','','password','required minlength="10" maxlength="256"')+'<button class="primary">'+(ready?'登录':'创建并进入')+'</button></form></section></div>'
  refresh();mountReader();decorateSettings();mountDiary()
 }
 boot()

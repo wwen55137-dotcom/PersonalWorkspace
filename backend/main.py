@@ -29,10 +29,25 @@ async def guard(req:Request,call_next):
 async def invalid(req,err):
     return JSONResponse({"detail":"请检查必填项、日期顺序、时长及数据格式"},422)
 
+DAY = 86400
+SESSION_TTL = 365 * DAY
+
+def remember(response, token):
+    response.set_cookie("pw", token, max_age=SESSION_TTL, httponly=True, samesite="strict")
+
 @app.get("/ready")
-def ready(request:Request):
+def ready(request:Request,response:Response):
     try:
-        session(request)
+        token = session(request)
+        now = time.time()
+        with connect() as c:
+            row = c.execute("select expires from sessions where token=?", (token,)).fetchone()
+            # Renew at most once a day, including still-valid legacy sessions.
+            if row and row[0] <= now + SESSION_TTL - DAY:
+                updated = c.execute("update sessions set expires=? where token=? and expires>? and expires=?",
+                                    (now + SESSION_TTL, token, now, row[0]))
+                if updated.rowcount:
+                    remember(response, request.cookies["pw"])
         return "active"
     except HTTPException:
         pass
@@ -55,8 +70,8 @@ def login(mode:str,data:dict,response:Response):
             raise HTTPException(409,"账户状态已变化，请刷新")
         token=secrets.token_urlsafe(32)
         c.execute("delete from sessions where expires<=?",(time.time(),))
-        c.execute("insert into sessions values(?,?)",(key(token),time.time()+86400))
-        response.set_cookie("pw",token,httponly=True,samesite="strict")
+        c.execute("insert into sessions values(?,?)",(key(token),time.time()+SESSION_TTL))
+        remember(response, token)
 
 @api.get("/state")
 def state():
@@ -65,7 +80,8 @@ def state():
         return dict(snapshot(c,compact=True),backups=sorted([p.name for p in copies.glob("*.sqlite")],reverse=True))
 
 @api.post("/logout")
-def logout(t=Depends(session)):
+def logout(response:Response,t=Depends(session)):
+    response.delete_cookie("pw", httponly=True, samesite="strict")
     with connect() as c:
         c.execute("delete from sessions where token=?",(t,))
 
