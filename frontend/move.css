@@ -1,0 +1,4 @@
+body button[data-move]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+body button[data-move].moving{cursor:grabbing;opacity:.45}
+body [data-drop].drop-date{outline:2px solid #007aff;outline-offset:-2px;background:rgba(0,122,255,.12)}
+.move-label{position:fixed;pointer-events:none;z-index:9999;max-width:min(270px,75vw);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:7px 12px;border-radius:12px;background:#086bd9;color:white;font:14px/1.4 system-ui}

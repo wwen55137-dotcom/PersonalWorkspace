@@ -1,7 +1,7 @@
 let miniAnchor=''
 function miniCalendar(t){
  let m=miniAnchor||t,[a,b]=span(m,'月')
- let cells=dates(monday(a),add(monday(b),6)).map(d=>btn(d.slice(8)*1,'pickDay '+d,[d===t?'selected':'',d<a||d>b?'outside':'',A.some(x=>occurs(x,d))||moneyAgenda(d)?'marked':''].join(' '),d)).join('')
+ let cells=dates(monday(a),add(monday(b),6)).map(d=>btn(d.slice(8)*1,'pickDay '+d,[d===t?'selected':'',d<a||d>b?'outside':'',A.some(x=>occurs(x,d))||moneyAgenda(d)?'marked':''].join(' '),d).replace('<button','<button data-drop="'+d+'"')).join('')
  return '<div class="minihead">'+m.slice(0,4)+' 年 '+Number(m.slice(5,7))+' 月<div class="grow"></div>'+btn(icon('chevron-left'),'mini '+add(a,-1),'plain','上月')+btn(icon('chevron-right'),'mini '+add(b,1),'plain','下月')+'</div><div class="mini">'+[...'一二三四五六日'].map(v=>'<small>'+v+'</small>').join('')+cells+'</div>'
 }
 function weekly(start){

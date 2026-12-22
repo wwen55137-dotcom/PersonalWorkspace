@@ -110,6 +110,39 @@ def pictures(i:int):
             raise HTTPException(404,"笔记不存在")
         return json.loads(row[0]) if row[0] else {}
 
+from datetime import timedelta, datetime
+from pydantic import BaseModel, Field
+
+class CalendarMove(BaseModel):
+    days: int = Field(ge=-3652058, le=3652058)
+    start: str
+    end: str
+    repeat: str
+
+@api.post("/move/{i}")
+def move_item(i:int, move:CalendarMove):
+    with connect() as c:
+        c.execute("begin immediate")
+        row = c.execute("select payload from items where id=? and kind in ('event','task')", (i,)).fetchone()
+        if not row:
+            raise HTTPException(404,"安排不存在")
+        item = Item.model_validate_json(row[0])
+        if (item.start,item.end,item.repeat) != (move.start,move.end,move.repeat):
+            raise HTTPException(409,"日期已变化，请刷新后重试")
+        delta = timedelta(days=move.days)
+        try:
+            for field in ("start","end","remind"):
+                value = getattr(item,field)
+                if value:
+                    setattr(item,field,(datetime.fromisoformat(value)+delta).isoformat(timespec="minutes"))
+            item.day += delta
+            if not item.start and not item.end:
+                item.start = item.day.isoformat()+"T00:00"
+        except OverflowError:
+            raise HTTPException(400,"超出可用日期范围")
+        c.execute("update items set kind=?,day=?,payload=? where id=?",(*values(item),i))
+    return True
+
 @api.post("/save/{i}")
 def save(i:int,x:Item):
     with connect() as c:

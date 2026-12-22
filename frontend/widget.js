@@ -7,10 +7,10 @@ function drawWidget(){
  const list=(showAll?tasks.filter(x=>!done(x)):dayTasks).sort((x,y)=>Number(done(x))-Number(done(y))||Number(!!late(y))-Number(!!late(x))||'高中低'.indexOf(x.priority)-'高中低'.indexOf(y.priority))
  const cells=dates(monday(a),add(monday(b),6)).map(day=>{
  const classes=[day===d?'selected':'',day===t?'today':'',day<a||day>b?'muted':'',A.some(x=>x.kind==='task'?!done(x)&&inRange(x,day,day):occurs(x,day))||moneyAgenda(day)?'marked':'']
- return btn(+day.slice(8),'day '+day,classes.join(' '),day)
+ return btn(+day.slice(8),'day '+day,classes.join(' '),day).replace('<button','<button data-drop="'+day+'"')
  }).join('')
- const events=rows('event').filter(x=>occurs(x,d)).sort((a,b)=>a.start.localeCompare(b.start)).map(x=>btn(esc((x.full?'全天':x.start.slice(11))+'　'+x.title),'open event '+d,'event')).join('')+moneyAgenda(d)
- const todo=list.map(x=>'<div class="row">'+btn(icon(done(x)?'circle-check':'circle'),'check '+x.id,done(x)?'checked':'',done(x)?'重新打开':'完成')+btn(esc(x.title)+(x.end?'<small>'+esc(x.end.replace('T',' '))+'</small>':''),'open task '+x.id,'task '+(done(x)?'strike':late(x)?'late':''))+'</div>').join('')
+ const events=rows('event').filter(x=>occurs(x,d)).sort((a,b)=>a.start.localeCompare(b.start)).map(x=>calendarHandle(x,d,btn(esc((x.full?'全天':x.start.slice(11))+'　'+x.title),'open event '+d,'event'))).join('')+moneyAgenda(d)
+ const todo=list.map(x=>'<div class="row">'+btn(icon(done(x)?'circle-check':'circle'),'check '+x.id,done(x)?'checked':'',done(x)?'重新打开':'完成')+calendarHandle(x,showAll?(x.start||x.end||x.day).slice(0,10):d,btn(esc(x.title)+(x.end?'<small>'+esc(x.end.replace('T',' '))+'</small>':''),'open task '+x.id,'task '+(done(x)?'strike':late(x)?'late':'')))+'</div>').join('')
  root.innerHTML='<header><b>'+Number(d.slice(0,4))+' 年 '+Number(d.slice(5,7))+' 月</b>'+btn('今天','today','blue')+btn(icon('chevron-left'),'prev','','上月')+btn(icon('chevron-right'),'next','','下月')+'</header>'+
  '<div class="month">'+[...'一二三四五六日'].map(k=>'<small>'+k+'</small>').join('')+cells+'</div>'+
  '<section><header><b>'+ (t===d?'今天':d.slice(5))+' · 日程</b>'+btn(icon('plus'),'open newEvent '+d,'blue','新增日程')+'</header>'+(events||'<small>暂无日程</small>')+'</section>'+

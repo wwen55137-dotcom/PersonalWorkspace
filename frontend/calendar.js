@@ -33,7 +33,7 @@ function occurs(x,d){
 function agenda(d){
  return moneyAgenda(d)+A.filter(x=>occurs(x,d)).sort((a,b)=>a.start.slice(11).localeCompare(b.start.slice(11))).map(x=>{
  let n=x.kind==='task'?5:Math.max(0,S.event.indexOf(x.group))%5
- return btn(esc((x.full?'全天':(x.start||x.end).slice(11))+' '+x.title),'edit '+x.id,'event c'+n,x.group+' '+x.start+' — '+x.end)
+ return calendarHandle(x,d,btn(esc((x.full?'全天':(x.start||x.end).slice(11))+' '+x.title),'edit '+x.id,'event c'+n,x.group+' '+x.start+' — '+x.end))
  }).join('')
 }
 function navigation(p,options){
@@ -48,7 +48,7 @@ function calendar(){
  }).join('')+'</div>':''
  return navigation(view,views)+'<section class="scroll"><div class="'+(grid?'calendar':'')+'">'+(grid?[...'一二三四五六日'].map(v=>'<center>周'+v+'</center>').join(''):'')+dates(a,b).map(d=>{
  let content=agenda(d)
- return '<div class="day '+(d===today()?'current':'')+'">'+btn(grid?(d.endsWith('01')?d.slice(5):Number(d.slice(8))):d,'new event '+d,'plain','点击新增日程')+content+'</div>'
+ return '<div data-drop="'+d+'" class="day '+(d===today()?'current':'')+'">'+btn(grid?(d.endsWith('01')?d.slice(5):Number(d.slice(8))):d,'new event '+d,'plain','点击新增日程')+content+'</div>'
  }).filter((_,i)=>view!=='列表'||agenda(add(a,i))).join('')+(view==='列表'&&!dates(a,b).some(agenda)?empty('本月暂无安排'):'')+'</div>'+mobileList+'</section>'
 }
 function reminders(){
