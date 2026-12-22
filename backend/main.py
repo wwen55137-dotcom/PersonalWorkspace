@@ -136,8 +136,6 @@ def move_item(i:int, move:CalendarMove):
                 if value:
                     setattr(item,field,(datetime.fromisoformat(value)+delta).isoformat(timespec="minutes"))
             item.day += delta
-            if not item.start and not item.end:
-                item.start = item.day.isoformat()+"T00:00"
         except OverflowError:
             raise HTTPException(400,"超出可用日期范围")
         c.execute("update items set kind=?,day=?,payload=? where id=?",(*values(item),i))

@@ -16,7 +16,7 @@ function calendarHandle(item,day,button){
    const d=drag
    if(!d||d.pointer!==e.pointerId)return
    if(!d.badge){
-     if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return
+     if(e.type==="pointerup"||Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return
      d.source.setPointerCapture(e.pointerId)
      d.source.classList.add('moving')
      d.badge=document.createElement('div')
@@ -27,8 +27,8 @@ function calendarHandle(item,day,button){
    d.target?.classList.remove('drop-date')
    d.target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]')
    d.target?.classList.add('drop-date')
-   d.badge.textContent=(d.target?.dataset.drop||'松开取消')+' · '+d.item.title
-   d.badge.style.left=Math.max(4,Math.min(innerWidth-d.badge.offsetWidth-4,e.clientX+10))+'px'
+   d.badge.textContent=d.target ? d.item.title+'  →  '+d.target.dataset.drop.slice(5) : '松开取消'
+   d.badge.style.left=Math.max(4,Math.min(innerWidth-d.badge.offsetWidth-4,e.clientX-d.badge.offsetWidth/2))+'px'
    d.badge.style.top=Math.max(4,e.clientY-46)+'px'
  }
  document.addEventListener('pointerdown',e=>{
@@ -49,6 +49,7 @@ function calendarHandle(item,day,button){
  document.addEventListener('keydown',e=>{if(e.key==='Escape')clear()})
  document.addEventListener('pointerup',async e=>{
    if(!drag||drag.pointer!==e.pointerId)return
+   point(e)
    const {source,item,target}=drag
    const to=target?.dataset.drop,from=source.dataset.from
    clear()

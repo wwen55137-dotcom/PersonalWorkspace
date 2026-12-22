@@ -54,6 +54,14 @@ with tempfile.TemporaryDirectory() as folder, socket.socket() as sock,sync_playw
             print('Moved',i,dst)
         def state(i):
             return next(x for x in r.get(url+'/api/state').json()['items'] if x['id']==i)
+        twelfth=a[:8]+'12'
+        fourteenth=a[:8]+'14'
+        plain=post('/api/save/0',dict(kind='task',title='读论文',day=twelfth))
+        p.reload()
+        p.locator('[data-act="go event"]').first.click()
+        move(plain,twelfth,fourteenth)
+        assert state(plain)['day']==fourteenth and not state(plain)['start']
+        p.locator(f'[data-move="{plain}"][data-from="{fourteenth}"]').first.wait_for()
         move(event,a,dest)
         row=state(event)
         assert row['notes']=='keep' and row['remind']==dest+'T14:00' and row['end']==p.evaluate('d=>add(d,1)',dest)+'T10:30'

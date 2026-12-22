@@ -25,7 +25,7 @@ function lastOccurrence(x,d){
 }
 const offset=(a,b)=>Math.round((date(a)-date(b))/86400000)
 function occurs(x,d){
- if(x.kind==='task')return (x.start||x.end)&&inRange(x,d,d)
+ if(x.kind==='task')return inRange(x,d,d)
  if(x.kind!=='event')return false
  let s=lastOccurrence(x,d)
  return s&&offset(d,s)<=offset(x.end.slice(0,10),x.start.slice(0,10))
@@ -33,7 +33,9 @@ function occurs(x,d){
 function agenda(d){
  return moneyAgenda(d)+A.filter(x=>occurs(x,d)).sort((a,b)=>a.start.slice(11).localeCompare(b.start.slice(11))).map(x=>{
  let n=x.kind==='task'?5:Math.max(0,S.event.indexOf(x.group))%5
- return calendarHandle(x,d,btn(esc((x.full?'全天':(x.start||x.end).slice(11))+' '+x.title),'edit '+x.id,'event c'+n,x.group+' '+x.start+' — '+x.end))
+ const time=x.full?'全天':(x.start||x.end).slice(11)
+ const label='<span class="chip-name">'+esc(x.title)+'</span>'+(time?'<span class="chip-time">'+esc(time)+'</span>':'')
+ return calendarHandle(x,d,btn(label,'edit '+x.id,'event c'+n,'拖动改期 · '+x.title+' '+x.group+' '+x.start+' — '+x.end))
  }).join('')
 }
 function navigation(p,options){

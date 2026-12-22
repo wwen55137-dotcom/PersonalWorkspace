@@ -2,3 +2,17 @@ body button[data-move]{touch-action:none;cursor:grab;user-select:none;-webkit-us
 body button[data-move].moving{cursor:grabbing;opacity:.45}
 body [data-drop].drop-date{outline:2px solid #007aff;outline-offset:-2px;background:rgba(0,122,255,.12)}
 .move-label{position:fixed;pointer-events:none;z-index:9999;max-width:min(270px,75vw);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:7px 12px;border-radius:12px;background:#086bd9;color:white;font:14px/1.4 system-ui}
+.chip-time{margin-left:6px;font-size:11px;opacity:.85}
+body .calendar .day>button.event[data-move]{
+ display:flex;align-items:center;gap:4px;width:100%;height:auto;min-height:30px;
+ box-sizing:border-box;margin:3px 0;padding:5px 6px;border:0;border-left:3px solid currentColor;
+ border-radius:7px;font-size:13px;line-height:1.35;text-align:left;letter-spacing:normal;
+}
+.calendar [data-move] .chip-name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.calendar [data-move]::before{content:"";flex:none;width:8px;height:14px;opacity:.55;background:radial-gradient(circle,currentColor 1px,transparent 1.3px) 0 0/4px 4.6px}
+.calendar button[data-move]:hover{box-shadow:inset 0 0 0 1px currentColor}
+body .calendar [data-move].moving{opacity:.3}
+@media(max-width:1050px){
+ .calendar [data-move] .chip-time,.calendar [data-move]::before{display:none}
+ body .calendar .day>button.event[data-move]{font-size:11px;padding:4px 2px;border-left-width:2px;border-radius:5px}
+}
